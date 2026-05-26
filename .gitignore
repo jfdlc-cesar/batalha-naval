@@ -1,0 +1,20 @@
+# Executáveis compilados
+*.exe
+*.out
+*.app
+
+# Arquivos de objeto e compilação intermediária
+*.o
+*.obj
+*.gch
+
+# Arquivos de depuração e temporários
+*.pdb
+*.ilk
+*.dSYM/
+*.log
+
+# Configurações do VS Code que podem ser específicas do usuário
+.vscode/launch.json
+.vscode/settings.json
+.vscode/ipch/
