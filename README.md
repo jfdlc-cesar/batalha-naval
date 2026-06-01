@@ -93,3 +93,16 @@ Para quem tiver interesse em entender a programação por trás do jogo:
 * `jogo.c`: Contém a implementação prática das funções do jogo, como a lógica para gerar os barcos no tabuleiro de forma aleatória e sem colisões, a validação de inputs e a impressão visual do tabuleiro.
 * `jogo.h`: Arquivo de cabeçalho com as definições, importações de bibliotecas necessárias e protótipos de funções.
 * `Makefile`: Arquivo de configuração de compilação automatizada.
+
+---
+
+## 👥 Equipe
+
+* Caique Assuncao
+* Henrique Veloso
+* João Caldas
+* Luis Felix
+* Pedro Costa
+* Pedro Henrique
+* Renato Camara
+* Tarcisio Wanderley

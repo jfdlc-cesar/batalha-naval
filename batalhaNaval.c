@@ -80,7 +80,36 @@ int main(int argc, char const *argv[])
             {
                 int posX, posY;
                 imprimirTabuleiro(visaoJogador);
-                lerCoordenada(&posX, &posY);
+                
+                printf("---------------------------------------\n");
+                printf("| 1- Atirar às Cegas | 2- Ativar Radar |\n");
+                printf("---------------------------------------\n");
+                printf("Escolha: ");
+                int acao = lerInteiroSeguro();
+
+                if (acao == 2) {
+                    if (fazerPerguntaLogica(1)) {
+                        lerCoordenada(&posX, &posY);
+                        int temNavio = 0;
+                        for (int i = 0; i < 10; i++) {
+                            if (tabu[i][posY] == 1) {
+                                temNavio = 1;
+                                break;
+                            }
+                        }
+                        if (temNavio) {
+                            printf("\n[RADAR] O radar indica que HÁ navios nesta linha!\n");
+                        } else {
+                            printf("\n[RADAR] O radar indica que NÃO há navios nesta linha.\n");
+                        }
+                    } else {
+                        printf("\n[RADAR] Interferência! Você perdeu o turno.\n");
+                        tentativas++;
+                        continue;
+                    }
+                } else {
+                    lerCoordenada(&posX, &posY);
+                }
 
                 if (visaoJogador[posX][posY] != 0)
                 {
@@ -93,6 +122,33 @@ int main(int argc, char const *argv[])
                     printf("\nPARABÉNS, VOCÊ ACERTOU!\n");
                     visaoJogador[posX][posY] = 2; /* Acerto */
                     acertos++;
+                    
+                    if (acertos < 17) {
+                        printf("\nDeseja tentar ganhar um Disparo Extra resolvendo uma Tabela-Verdade?\n");
+                        printf("1- Sim | 0- Não: ");
+                        int querExtra = lerInteiroSeguro();
+                        if (querExtra == 1) {
+                            if (fazerPerguntaLogica(2)) {
+                                printf("\nVocê ganhou um DISPARO EXTRA!\n");
+                                int extraX, extraY;
+                                lerCoordenada(&extraX, &extraY);
+                                if (visaoJogador[extraX][extraY] != 0) {
+                                    printf("Você já atirou nessa coordenada! Desperdiçou o tiro extra.\n");
+                                } else {
+                                    if (tabu[extraX][extraY] == 1) {
+                                        printf("\nPARABÉNS, VOCÊ ACERTOU NO TIRO EXTRA!\n");
+                                        visaoJogador[extraX][extraY] = 2;
+                                        acertos++;
+                                    } else {
+                                        printf("\nQUE PENA, VOCÊ ERROU O TIRO EXTRA!\n");
+                                        visaoJogador[extraX][extraY] = 1;
+                                    }
+                                }
+                            } else {
+                                printf("\nVocê errou e perdeu o bônus.\n");
+                            }
+                        }
+                    }
                 }
                 else
                 {
@@ -100,7 +156,7 @@ int main(int argc, char const *argv[])
                     visaoJogador[posX][posY] = 1; /* Erro */
                 }
                 tentativas++;
-            } while (acertos != 17);
+            } while (acertos < 17);
 
             printf("---------------------------------------\n");
             printf("|        PARABÉNS, VOCÊ DESTRUIU      |\n");
